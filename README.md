@@ -1,136 +1,42 @@
 # Messages
 
-**An Android SMS management and transaction tracking application with user-owned Firebase integration.**
+**Android SMS Management & Transaction Tracking**
 
-Messages is designed to read and organize SMS messages, detect transaction-related messages, and synchronize supported data with Firebase. Each user connects their own Firebase project instead of relying on a shared developer-owned backend.
+Messages is an Android application designed to organize SMS messages, detect transaction-related messages, and synchronize supported data using Firebase.
 
----
-
-## Table of Contents
-
-- [Features](#features)
-- [How It Works](#how-it-works)
-- [Requirements](#requirements)
-- [Getting Started](#getting-started)
-- [Firebase Setup](#firebase-setup)
-- [Google Sign-In Setup](#google-sign-in-setup)
-- [Android SHA Fingerprints](#android-sha-fingerprints)
-- [Build From Source](#build-from-source)
-- [GitHub Actions](#github-actions)
-- [Firebase Data Structure](#firebase-data-structure)
-- [Security Considerations](#security-considerations)
-- [Troubleshooting](#troubleshooting)
-- [Contributing](#contributing)
-- [License](#license)
+The application uses a **Bring Your Own Firebase (BYOF)** model. Each user connects their own Firebase project, giving them control over their authentication and cloud data.
 
 ---
 
 ## Features
 
-- **SMS Management:** Read and process SMS messages with the required Android permissions.
+- **SMS Management:** Read and process SMS messages.
 - **Transaction Detection:** Identify supported transaction messages.
-- **Manual Transactions:** Support manual transaction handling.
-- **Firebase Integration:** Connect using your own Firebase project.
-- **Google Sign-In:** Authenticate through the Firebase project configured by the user.
-- **Cloud Synchronization:** Synchronize supported application data across devices.
-- **Offline Support:** Keep local data available when an internet connection is unavailable.
-- **Background Sync:** Use background synchronization and retry mechanisms.
-- **Signing Fingerprints:** Display the installed app's SHA-1 and SHA-256 signing fingerprints.
-
-## How It Works
-
-Messages follows a **Bring Your Own Firebase (BYOF)** approach.
-
-Instead of connecting every installation to one developer-owned Firebase project, each user configures their own Firebase project inside the application.
-
-The general setup is:
-
-1. Create a Firebase project.
-2. Register the Android application.
-3. Enable Firebase Authentication and Google Sign-In.
-4. Enter the Firebase configuration in Messages.
-5. Validate and save the configuration.
-6. Sign in with Google.
-7. Use the application's supported synchronization features.
-
-**Important:** Firebase configuration must be completed before Google Sign-In becomes available.
-
-## Requirements
-
-### For users
-
-- A compatible Android device.
-- Internet connection for initial Firebase setup and cloud synchronization.
-- A Google account.
-- Your own Firebase project.
-
-### For developers
-
-- Android Studio.
-- Git.
-- JDK version compatible with the project's Gradle configuration.
-- Android SDK and required build tools.
-- An Android device or emulator for testing.
-
-Check the project's Gradle wrapper and Android Gradle Plugin configuration for the exact required Java and Android SDK versions.
+- **Manual Transactions:** Handle transactions manually.
+- **Firebase Integration:** Connect your own Firebase project.
+- **Google Sign-In:** Authenticate using your configured Firebase project.
+- **Cloud Synchronization:** Synchronize supported data across devices.
+- **Offline Support:** Access locally stored data without an internet connection.
+- **Background Sync:** Automatically retry synchronization when connectivity is restored.
+- **Signing Information:** View the installed application's SHA-1 and SHA-256 fingerprints.
 
 ---
 
-## Getting Started
+## Installation
 
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
-```
-
-Navigate into the project directory:
-
-```bash
-cd YOUR_REPOSITORY
-```
-
-### 2. Open the project
-
-1. Open Android Studio.
-2. Select **Open**.
-3. Choose the cloned project directory.
-4. Allow Gradle to synchronize.
-5. Install any SDK components requested by Android Studio.
-
-### 3. Run the application
-
-Connect an Android device with USB debugging enabled, or start an emulator.
-
-Run the `app` configuration from Android Studio.
-
-Alternatively, build a debug APK:
-
-**Windows:**
-
-```powershell
-.\gradlew.bat assembleDebug
-```
-
-**Linux/macOS:**
-
-```bash
-./gradlew assembleDebug
-```
-
-The debug APK is normally generated under:
-
-```text
-app/build/outputs/apk/debug/
-```
+1. Download the latest APK from the [GitHub Releases](../../releases) page.
+2. Open the downloaded APK on your Android device.
+3. Allow installation from the source if Android requests permission.
+4. Complete the installation.
+5. Open **Messages**.
 
 ---
 
-## Firebase Setup
+# Initial App Setup
 
-Each user must configure their own Firebase project.
+Before using Google Sign-In and cloud synchronization, configure your own Firebase project.
 
-### 1. Create a Firebase project
+## Step 1: Create a Firebase Project
 
 1. Visit [Firebase Console](https://console.firebase.google.com/).
 2. Sign in with your Google account.
@@ -138,263 +44,129 @@ Each user must configure their own Firebase project.
 4. Enter a project name.
 5. Complete the project creation process.
 
-### 2. Register the Android application
+Each user should configure their own Firebase project.
 
-Inside your Firebase project:
+## Step 2: Register the Android App
 
-1. Select **Add app**.
-2. Choose Android.
-3. Enter the Android package name:
+Inside Firebase Console:
+
+1. Open your newly created Firebase project.
+2. Select **Add app**.
+3. Choose **Android**.
+4. Enter the Android package name:
 
 ```text
 com.sixu.smsread
 ```
 
-4. Register the application.
-5. Complete the remaining setup steps.
+5. Register the application.
+6. Complete the registration process.
 
-Do not register a different package name unless you have also changed the Android application's `applicationId` and related configuration.
+Make sure the package name matches exactly.
 
-### 3. Enable Firebase Authentication
+## Step 3: Enable Google Authentication
 
 1. Open **Build → Authentication**.
-2. Select **Get started**.
-3. Open the Sign-in method section.
-4. Enable **Google** as a sign-in provider.
-5. Configure the required project settings.
+2. Select **Get started** if required.
+3. Open the **Sign-in method** section.
+4. Select **Google**.
+5. Enable Google Sign-In.
+6. Save the configuration.
 
-### 4. Configure Firebase in Messages
+## Step 4: Configure Firebase in Messages
 
-Open the application and navigate to Settings.
+Open Messages and navigate to **Settings → Firebase Configuration**.
 
-Enter the configuration values requested by the application:
+Enter the values from your Firebase project:
 
-| Configuration | Description |
+| Field | Where to find it |
 |---|---|
-| API Key | Firebase Web API key |
-| Project ID | Your Firebase project ID |
-| App ID | Registered Android Firebase App ID |
-| Messaging Sender ID | Firebase Cloud Messaging sender ID |
-| Storage Bucket | Optional Firebase Storage bucket |
-| Firestore Database ID | Optional database ID, if supported |
-| Google OAuth Web Client ID | Required if the application's Google Sign-In implementation requests it |
+| API Key | Firebase Project Settings |
+| Project ID | Firebase Project Settings |
+| App ID | Registered Android app settings |
+| Messaging Sender ID | Firebase Project Settings |
+| Storage Bucket | Firebase Project Settings, if required |
+| Firestore Database ID | Firestore configuration, if supported |
+| Google OAuth Web Client ID | Google Cloud OAuth configuration, if required |
 
-Save the configuration and allow the application to validate it.
+Save the configuration and wait for validation to complete.
 
-**Never use another person's Firebase credentials without authorization.**
+**Important:** Google Sign-In should only be available after a valid Firebase configuration has been saved.
 
-### 5. Configure Firestore
+## Step 5: Configure Firebase Authentication and Fingerprints
 
-If the application uses Cloud Firestore:
+Firebase may require the signing certificate fingerprints of the installed application.
+
+Messages provides the installed application's:
+
+- SHA-1 fingerprint
+- SHA-256 fingerprint
+
+To find them:
+
+1. Open Messages.
+2. Navigate to the signing information section in the application.
+3. Copy the displayed SHA-1 and SHA-256 values.
+4. Open Firebase Console.
+5. Navigate to **Project Settings → Your Apps**.
+6. Select your Android application.
+7. Add the corresponding SHA fingerprints.
+8. Save your changes.
+
+Different application builds may have different signing certificates. Make sure you register the fingerprints for the APK you installed.
+
+## Step 6: Configure Cloud Firestore
+
+If your Firebase project uses Cloud Firestore:
 
 1. Open **Build → Firestore Database**.
 2. Create a database.
-3. Select the appropriate region.
-4. Configure security rules according to the application's authentication and data-access requirements.
+3. Select your preferred database region.
+4. Configure appropriate Firestore security rules.
 
-Do not deploy unrestricted public Firestore rules.
+Do not use unrestricted public database rules.
 
----
+Your Firebase project must have the required permissions and configuration for the application's synchronization features.
 
-## Google Sign-In Setup
+## Step 7: Sign In
 
-Google Sign-In depends on the Firebase project configured inside the application.
+After completing Firebase configuration:
 
-Complete the following steps:
+1. Return to Messages.
+2. Open the sign-in screen.
+3. Select **Sign in with Google**.
+4. Choose your Google account.
+5. Complete the authentication process.
 
-1. Open Firebase Console.
-2. Select your Firebase project.
-3. Navigate to **Authentication → Sign-in method**.
-4. Enable Google authentication.
-5. Open the Android app settings in Project Settings.
-6. Add the SHA-1 and SHA-256 fingerprints for the signing certificate used by your application.
-7. Save the changes.
-
-If your application requires a Google OAuth Web Client ID, obtain the appropriate client ID from the Google Cloud/Firebase configuration and enter it in the application.
-
-Google Sign-In should remain unavailable until a valid Firebase configuration has been saved.
+Your account will authenticate against the Firebase project configured in the application.
 
 ---
 
-## Android SHA Fingerprints
+## Synchronization
 
-Firebase uses signing certificate fingerprints to identify Android application builds for certain authentication and API integrations.
+Messages supports cloud synchronization for supported application data.
 
-Messages can display the SHA-1 and SHA-256 fingerprints of the currently installed application.
-
-### Find your debug certificate fingerprints
-
-Run:
-
-**Windows:**
-
-```powershell
-keytool -list -v -alias androiddebugkey -keystore "$env:USERPROFILE\.android\debug.keystore" -storepass android -keypass android
-```
-
-**Linux/macOS:**
-
-```bash
-keytool -list -v -alias androiddebugkey -keystore ~/.android/debug.keystore -storepass android -keypass android
-```
-
-Find the SHA-1 and SHA-256 values in the output.
-
-### Important signing differences
-
-Different distribution methods can use different signing certificates:
-
-- Debug builds use the local debug certificate.
-- Locally signed release builds use your release keystore.
-- Google Play App Signing builds may use the Play app-signing certificate.
-
-Add the fingerprints corresponding to the build installed on the device.
+- Synchronization requires a valid Firebase configuration.
+- Internet access is required for cloud operations.
+- Local data remains available when offline.
+- Background synchronization can retry when connectivity becomes available.
+- Avoid repeatedly triggering synchronization while an existing sync operation is running.
 
 ---
 
-## Build From Source
+## Using a Different Firebase Project
 
-### Debug build
+You can configure a different Firebase project from Settings.
 
-**Windows:**
+Before switching:
 
-```powershell
-.\gradlew.bat assembleDebug
-```
+1. Make sure you understand which Firebase project is currently connected.
+2. Save any information you need from the existing project.
+3. Follow the application's project-switching confirmation.
+4. Configure the new Firebase project.
+5. Sign in again if required.
 
-**Linux/macOS:**
-
-```bash
-./gradlew assembleDebug
-```
-
-### Run unit tests
-
-**Windows:**
-
-```powershell
-.\gradlew.bat testDebugUnitTest
-```
-
-**Linux/macOS:**
-
-```bash
-./gradlew testDebugUnitTest
-```
-
-### Release build
-
-The exact release task depends on the Gradle configuration in this repository.
-
-If an unsigned release task is configured, it can be invoked using:
-
-```bash
-./gradlew :app:assembleUnsignedRelease
-```
-
-For Windows:
-
-```powershell
-.\gradlew.bat :app:assembleUnsignedRelease
-```
-
-Check the Gradle build files for the available release tasks before running this command.
-
----
-
-## GitHub Actions
-
-The repository can use GitHub Actions to automate Android builds.
-
-A release workflow may:
-
-- Set up the Java and Android build environments.
-- Restore Gradle dependencies.
-- Run unit tests.
-- Build the Android APK.
-- Validate the generated APK.
-- Sign the APK when signing is enabled.
-- Upload the APK as a workflow artifact.
-
-### Configure signing secrets
-
-For signed release builds, add these secrets under:
-
-**GitHub Repository → Settings → Secrets and variables → Actions**
-
-| Secret | Description |
-|---|---|
-| `ANDROID_KEYSTORE_BASE64` | Base64-encoded release keystore |
-| `ANDROID_KEYSTORE_PASSWORD` | Keystore password |
-| `ANDROID_KEY_ALIAS` | Release key alias |
-| `ANDROID_KEY_PASSWORD` | Release key password |
-
-Generate a Base64-encoded keystore locally. For example, in PowerShell:
-
-```powershell
-[Convert]::ToBase64String(
-    [IO.File]::ReadAllBytes(".\my-upload-key.jks")
-) | Set-Content -NoNewline ".\keystore-base64.txt"
-```
-
-Copy the contents of the generated text file into the corresponding GitHub secret.
-
-**Never commit your keystore, passwords, or Base64-encoded keystore to the repository.**
-
-Keep a secure backup of your release keystore. Losing it may prevent you from signing future updates with the same certificate.
-
----
-
-## Firebase Data Structure
-
-Messages is designed to preserve its existing Firestore data structure.
-
-The transaction paths include:
-
-### Unverified transactions
-
-```text
-pay/
-└── unverified/
-    └── {provider}/
-        └── {senderNumber}/
-            └── transactions/
-                └── {trxId}
-```
-
-### Verified transactions
-
-```text
-pay/
-└── {provider}/
-    └── numbers/
-        └── {senderNumber}/
-            └── transactions/
-                └── {trxId}
-```
-
-These paths are part of the application's existing data structure and should not be changed without coordinating with the website or other services that consume this data.
-
-**Verification security:** The Android client must not independently mark transactions as verified. Verification should be handled by the authorized backend or website verification process.
-
----
-
-## Security Considerations
-
-Security is important because the application may process private SMS and financial transaction information.
-
-- Do not commit Firebase credentials or private signing keys.
-- Do not publish keystore passwords.
-- Do not expose service-account private keys in the Android application.
-- Do not use unrestricted Firestore security rules.
-- Require appropriate authentication and authorization for cloud data.
-- Do not allow the Android client to bypass transaction verification.
-- Keep API keys and OAuth configuration restricted where supported and appropriate.
-- Review Android SMS permissions and request only the permissions required by the application.
-- Avoid logging private SMS contents or sensitive transaction information.
-- Validate all data received from external services.
-
-A Firebase API key is not a substitute for Firebase Security Rules or backend authorization.
+**Important:** Switching Firebase projects does not automatically transfer data between projects. Data stored in one Firebase project remains separate from data stored in another.
 
 ---
 
@@ -405,87 +177,76 @@ A Firebase API key is not a substitute for Firebase Security Rules or backend au
 Check that:
 
 - Firebase configuration has been saved.
-- Firebase Authentication is enabled.
-- Google is enabled as a sign-in provider.
+- Google Authentication is enabled.
 - The Android package name is correct.
-- Required SHA fingerprints have been added.
-- The Google OAuth configuration is correct.
+- Required SHA-1 and SHA-256 fingerprints have been registered.
+- The Firebase configuration is valid.
 
 ### Google Sign-In fails
 
-Check the installed build's signing certificate. A debug APK and a release APK may have different fingerprints.
+Check the signing fingerprints of the installed APK. Debug, release, and Google Play builds may use different certificates.
 
 ### Firebase connection fails
 
 Verify:
 
-- API Key.
-- Project ID.
-- App ID.
-- Messaging Sender ID.
-- Firebase project status.
-- Internet connection.
-- Authentication and Firestore configuration.
+- API Key
+- Project ID
+- App ID
+- Messaging Sender ID
+- Internet connection
+- Firebase project configuration
 
-### Synchronization does not work
+### Synchronization is not working
 
 Check:
 
 - Internet connectivity.
 - Firebase configuration.
-- Authentication state.
+- Google authentication status.
 - Firestore security rules.
-- Background execution restrictions.
-- Application logs for synchronization errors.
-
-### Gradle build fails
-
-Try:
-
-```bash
-./gradlew clean
-./gradlew assembleDebug
-```
-
-On Windows:
-
-```powershell
-.\gradlew.bat clean
-.\gradlew.bat assembleDebug
-```
-
-Also verify the Java version and Android SDK configuration required by the project.
+- Android background activity restrictions.
 
 ---
 
-## Contributing
+## Privacy & Security
 
-Contributions, bug reports, and suggestions are welcome.
-
-1. Fork this repository.
-2. Create a feature branch.
-3. Make your changes.
-4. Test your changes.
-5. Submit a pull request with a clear explanation.
-
-Please avoid submitting private Firebase configuration, personal SMS data, signing keys, or credentials.
-
-For bugs and feature requests, use the GitHub Issues section.
+- Each user connects their own Firebase project.
+- The application does not require a shared developer-owned Firebase backend.
+- Do not share your Firebase credentials or Google account passwords.
+- Never share private signing keys or keystore passwords.
+- Firebase security rules should restrict unauthorized access.
+- SMS and transaction information should be handled responsibly.
 
 ---
 
-## License
+## Support & Bug Reports
 
-This project is distributed under the license specified in the repository's `LICENSE` file.
+Found a bug or have a suggestion?
 
-If no license file is present, all rights remain with the copyright holder. Do not assume that the source code is open for redistribution or commercial reuse.
+Please open an issue in the [GitHub Issues](../../issues) section.
+
+When reporting a problem, include:
+
+- Android version.
+- Application version.
+- A description of the issue.
+- Relevant error messages or screenshots.
+
+Do not include passwords, API secrets, private SMS contents, or personal transaction information.
 
 ---
 
 ## Disclaimer
 
-Messages is provided as a software project. Users are responsible for configuring and securing their own Firebase projects, protecting their data, and complying with applicable laws and platform policies.
+Messages is provided as an application for SMS management and transaction tracking. Users are responsible for configuring and securing their own Firebase projects and protecting their personal data.
 
-**Project:** Messages  
-**Package:** `com.sixu.smsread`  
-**Firebase model:** Bring Your Own Firebase (BYOF)
+**Application Information**
+
+| Property | Value |
+|---|---|
+| Application | Messages |
+| Package Name | `com.sixu.smsread` |
+| Firebase Model | Bring Your Own Firebase (BYOF) |
+| Authentication | Firebase Authentication / Google Sign-In |
+
